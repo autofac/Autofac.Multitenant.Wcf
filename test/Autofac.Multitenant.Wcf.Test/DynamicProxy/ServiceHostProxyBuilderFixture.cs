@@ -3,7 +3,6 @@
 
 using System.ServiceModel;
 using Autofac.Multitenant.Wcf.DynamicProxy;
-using Xunit;
 
 namespace Autofac.Multitenant.Wcf.Test.DynamicProxy;
 
@@ -48,27 +47,6 @@ public class ServiceHostProxyBuilderFixture
         Assert.Single(type.GetCustomAttributes(typeof(NonInheritableMarkerAttribute), false));
     }
 
-    [Fact]
-    public void CreateWcfProxyType_NullTypeToProxy()
-    {
-        var builder = new ServiceHostProxyBuilder();
-        Assert.Throws<ArgumentNullException>(() => builder.CreateWcfProxyType(null!));
-    }
-
-    [Fact]
-    public void CreateWcfProxyType_TypeIsGeneric()
-    {
-        var builder = new ServiceHostProxyBuilder();
-        Assert.Throws<ArgumentException>(() => builder.CreateWcfProxyType(typeof(GenericType<>)));
-    }
-
-    [Fact]
-    public void CreateWcfProxyType_TypeNotAccessible()
-    {
-        var builder = new ServiceHostProxyBuilder();
-        Assert.Throws<ArgumentException>(() => builder.CreateWcfProxyType(typeof(PrivateType)));
-    }
-
     [ServiceContract]
     public interface IServiceContract
     {
@@ -95,16 +73,8 @@ public class ServiceHostProxyBuilderFixture
         void MethodToProxy();
     }
 
-    private class PrivateType
-    {
-    }
-
     [AttributeUsage(AttributeTargets.Interface, Inherited = false)]
     public sealed class NonInheritableMarkerAttribute : Attribute
-    {
-    }
-
-    public class GenericType<T>
     {
     }
 

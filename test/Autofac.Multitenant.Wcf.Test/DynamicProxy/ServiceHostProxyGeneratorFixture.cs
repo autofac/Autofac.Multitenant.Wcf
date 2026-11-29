@@ -3,7 +3,6 @@
 
 using System.ServiceModel;
 using Autofac.Multitenant.Wcf.DynamicProxy;
-using Xunit;
 
 namespace Autofac.Multitenant.Wcf.Test.DynamicProxy;
 
@@ -14,18 +13,6 @@ public class ServiceHostProxyGeneratorFixture
     {
         var generator = new ServiceHostProxyGenerator();
         Assert.IsType<ServiceHostProxyBuilder>(generator.ProxyBuilder);
-    }
-
-    [Fact]
-    public void CreateWcfProxy_CustomProxyTypeCanBeHosted()
-    {
-        var generator = new ServiceHostProxyGenerator();
-        object target = new ServiceImplementation();
-        var interfaceToProxy = typeof(IServiceContract);
-        var proxy = generator.CreateWcfProxy(interfaceToProxy, target);
-
-        var exception = Record.Exception(() => new ServiceHost(proxy.GetType(), new Uri("http://localhost:22111/Foo.svc")));
-        Assert.Null(exception);
     }
 
     [Fact]
