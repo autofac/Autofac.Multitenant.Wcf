@@ -3,7 +3,7 @@
 
 using System.ServiceModel;
 
-namespace Autofac.Multitenant.Wcf.Test;
+namespace Autofac.Multitenant.Wcf.Specification.Test;
 
 public class ServiceImplementationDataTests
 {

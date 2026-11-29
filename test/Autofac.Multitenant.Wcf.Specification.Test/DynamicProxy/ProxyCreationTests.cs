@@ -4,7 +4,7 @@
 using System.ServiceModel;
 using Autofac.Multitenant.Wcf.DynamicProxy;
 
-namespace Autofac.Multitenant.Wcf.Test.DynamicProxy;
+namespace Autofac.Multitenant.Wcf.Specification.Test.DynamicProxy;
 
 public class ProxyCreationTests
 {

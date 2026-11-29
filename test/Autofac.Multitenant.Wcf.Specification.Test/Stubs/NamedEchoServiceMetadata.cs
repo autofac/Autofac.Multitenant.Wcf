@@ -3,7 +3,7 @@
 
 using System.ServiceModel;
 
-namespace Autofac.Multitenant.Wcf.Test.Stubs;
+namespace Autofac.Multitenant.Wcf.Specification.Test.Stubs;
 
 /// <summary>
 /// Metadata buddy class for <see cref="INamedEchoService"/>. Setting
@@ -11,7 +11,7 @@ namespace Autofac.Multitenant.Wcf.Test.Stubs;
 /// reason this feature exists: without it the generated host type's name is what
 /// the <c>&lt;service&gt;</c> element in configuration has to match.
 /// </summary>
-[ServiceBehavior(Name = "NamedEchoService", ConfigurationName = "Autofac.Multitenant.Wcf.Test.Stubs.INamedEchoService")]
+[ServiceBehavior(Name = "NamedEchoService", ConfigurationName = "Autofac.Multitenant.Wcf.Specification.Test.Stubs.INamedEchoService")]
 public class NamedEchoServiceMetadata
 {
 }

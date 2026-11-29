@@ -3,7 +3,7 @@
 
 using System.Threading;
 
-namespace Autofac.Multitenant.Wcf.Test.Stubs;
+namespace Autofac.Multitenant.Wcf.Specification.Test.Stubs;
 
 /// <summary>
 /// Base <see cref="IMultitenantEchoService"/> implementation that takes a

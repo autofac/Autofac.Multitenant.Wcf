@@ -7,6 +7,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Autofac.Multitenant.Wcf", "
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Autofac.Multitenant.Wcf.Test", "test\Autofac.Multitenant.Wcf.Test\Autofac.Multitenant.Wcf.Test.csproj", "{50EA8D8F-AD48-4212-92F7-5A816183DC06}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Autofac.Multitenant.Wcf.Specification.Test", "test\Autofac.Multitenant.Wcf.Specification.Test\Autofac.Multitenant.Wcf.Specification.Test.csproj", "{BAEBE6A2-6F22-5C9C-A314-AA73A822CD2E}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{98F87223-9837-4B9F-AC31-C35374845B71}"
 	ProjectSection(SolutionItems) = preProject
 		appveyor.yml = appveyor.yml
@@ -30,6 +32,10 @@ Global
 		{50EA8D8F-AD48-4212-92F7-5A816183DC06}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{50EA8D8F-AD48-4212-92F7-5A816183DC06}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{50EA8D8F-AD48-4212-92F7-5A816183DC06}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BAEBE6A2-6F22-5C9C-A314-AA73A822CD2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAEBE6A2-6F22-5C9C-A314-AA73A822CD2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAEBE6A2-6F22-5C9C-A314-AA73A822CD2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAEBE6A2-6F22-5C9C-A314-AA73A822CD2E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

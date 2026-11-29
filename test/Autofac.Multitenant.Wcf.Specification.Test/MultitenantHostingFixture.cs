@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Autofac Project. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
-using Autofac.Multitenant.Wcf.Test.Stubs;
+using Autofac.Multitenant.Wcf.Specification.Test.Stubs;
 using Xunit;
 
-namespace Autofac.Multitenant.Wcf.Test.Integration;
+namespace Autofac.Multitenant.Wcf.Specification.Test;
 
 /// <summary>
 /// Opens a real multitenant WCF host and pushes messages through the full

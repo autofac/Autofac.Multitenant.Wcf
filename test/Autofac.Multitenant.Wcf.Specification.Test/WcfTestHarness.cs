@@ -5,7 +5,7 @@ using System.ServiceModel;
 using System.ServiceModel.Description;
 using Autofac.Integration.Wcf;
 
-namespace Autofac.Multitenant.Wcf.Test.Integration;
+namespace Autofac.Multitenant.Wcf.Specification.Test;
 
 /// <summary>
 /// Helpers for standing up a real multitenant WCF <see cref="ServiceHost"/> over a

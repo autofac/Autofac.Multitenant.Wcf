@@ -3,7 +3,7 @@
 
 using System.ServiceModel;
 
-namespace Autofac.Multitenant.Wcf.Test.Stubs;
+namespace Autofac.Multitenant.Wcf.Specification.Test.Stubs;
 
 /// <summary>
 /// Service contract for multitenant hosting tests. Operations expose enough state
