@@ -30,7 +30,7 @@ public class ProxyCreationTests
     }
 
     [Fact]
-    public void CreateWcfProxy_CustomProxyTypeCanBeHosted()
+    public void CreateWcfProxyReturnsProxyThatServiceHostCanHost()
     {
         var generator = new ServiceHostProxyGenerator();
         object target = new ServiceImplementation();

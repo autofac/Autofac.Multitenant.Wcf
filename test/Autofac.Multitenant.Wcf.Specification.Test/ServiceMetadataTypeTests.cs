@@ -6,7 +6,7 @@ namespace Autofac.Multitenant.Wcf.Specification.Test;
 public class ServiceMetadataTypeTests
 {
     [Fact]
-    public void Ctor_SetsProperties()
+    public void ConstructorExposesMetadataClassType()
     {
         var attrib = new ServiceMetadataTypeAttribute(typeof(string));
         Assert.Equal(typeof(string), attrib.MetadataClassType);

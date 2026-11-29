@@ -12,10 +12,10 @@ namespace Autofac.Multitenant.Wcf.Specification.Test;
 /// selects the tenant's implementation.
 /// </summary>
 [Collection("WcfHosting")]
-public class MultitenantHostingFixture
+public class MultitenantHostingTests
 {
     [WindowsFact]
-    public void NoTenantHeader_ServesApplicationImplementation()
+    public void NoTenantHeaderServesApplicationImplementation()
     {
         var activity = new DependencyActivity();
         using var container = CreateContainer(activity);
@@ -37,7 +37,7 @@ public class MultitenantHostingFixture
     }
 
     [WindowsFact]
-    public void TenantHeader_RoutesEachTenantToItsOwnImplementation()
+    public void TenantHeaderRoutesEachTenantToItsOwnImplementation()
     {
         var activity = new DependencyActivity();
         using var container = CreateContainer(activity);
@@ -58,7 +58,7 @@ public class MultitenantHostingFixture
     }
 
     [WindowsFact]
-    public void UnconfiguredTenant_FallsBackToApplicationImplementation()
+    public void UnconfiguredTenantFallsBackToApplicationImplementation()
     {
         var activity = new DependencyActivity();
         using var container = CreateContainer(activity);
@@ -75,7 +75,7 @@ public class MultitenantHostingFixture
     }
 
     [WindowsFact]
-    public void TenantScopedDependency_IsInjectedAndReleased()
+    public void TenantScopedDependencyIsInjectedAndReleased()
     {
         var activity = new DependencyActivity();
         using var container = CreateContainer(activity);
@@ -102,7 +102,7 @@ public class MultitenantHostingFixture
     }
 
     [WindowsFact]
-    public void SeparateSessions_GetSeparateServiceInstances()
+    public void SeparateSessionsGetSeparateServiceInstances()
     {
         var activity = new DependencyActivity();
         using var container = CreateContainer(activity);

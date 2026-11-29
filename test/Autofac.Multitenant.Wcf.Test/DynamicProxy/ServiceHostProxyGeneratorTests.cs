@@ -6,10 +6,10 @@ using Autofac.Multitenant.Wcf.DynamicProxy;
 
 namespace Autofac.Multitenant.Wcf.Test.DynamicProxy;
 
-public class ServiceHostProxyGeneratorFixture
+public class ServiceHostProxyGeneratorTests
 {
     [Fact]
-    public void Ctor_ProxyBuilderIsServiceHostProxyBuilder()
+    public void Ctor_Default()
     {
         var generator = new ServiceHostProxyGenerator();
         Assert.IsType<ServiceHostProxyBuilder>(generator.ProxyBuilder);

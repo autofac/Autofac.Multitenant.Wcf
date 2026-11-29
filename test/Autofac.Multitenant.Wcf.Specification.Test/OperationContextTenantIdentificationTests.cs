@@ -5,10 +5,10 @@ using Xunit;
 
 namespace Autofac.Multitenant.Wcf.Specification.Test;
 
-public class OperationContextTenantIdentificationStrategyFixture
+public class OperationContextTenantIdentificationTests
 {
     [Fact]
-    public void TryIdentifyTenant_NoOperationContext()
+    public void TryIdentifyTenantWithoutOperationContextReturnsFalse()
     {
         var strategy = new OperationContextTenantIdentificationStrategy();
         var success = strategy.TryIdentifyTenant(out _);

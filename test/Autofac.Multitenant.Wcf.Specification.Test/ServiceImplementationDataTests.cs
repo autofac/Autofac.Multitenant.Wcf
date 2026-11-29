@@ -29,7 +29,7 @@ public class ServiceImplementationDataTests
     }
 
     [Fact]
-    public void GetServiceImplementationData_DataReturnedBasedOnProxy()
+    public void GetServiceImplementationDataReturnsDataBasedOnProxy()
     {
         var provider = new MultitenantServiceImplementationDataProvider();
         var data = provider.GetServiceImplementationData(typeof(IServiceContract).AssemblyQualifiedName);
@@ -39,7 +39,7 @@ public class ServiceImplementationDataTests
     }
 
     [Fact]
-    public void GetServiceImplementationData_DataResolvesTypeThroughProxy()
+    public void GetServiceImplementationDataResolverResolvesImplementationThroughProxy()
     {
         var builder = new ContainerBuilder();
         var implementation = new ServiceImplementation();

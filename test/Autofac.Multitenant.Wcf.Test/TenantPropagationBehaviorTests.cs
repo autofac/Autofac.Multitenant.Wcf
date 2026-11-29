@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Autofac.Multitenant.Wcf.Test;
 
-public class TenantPropagationBehaviorFixture
+public class TenantPropagationBehaviorTests
 {
     [Fact]
     public void Ctor_NullContainerProviderFunction()
@@ -17,7 +17,7 @@ public class TenantPropagationBehaviorFixture
     }
 
     [Fact]
-    public void AddBindingParameters2_NoOp()
+    public void AddBindingParameters_EndpointOverload()
     {
         var behavior = new TenantPropagationBehavior<string>(new StubTenantIdentificationStrategy());
 
@@ -26,7 +26,7 @@ public class TenantPropagationBehaviorFixture
     }
 
     [Fact]
-    public void AddBindingParameters4_NoOp()
+    public void AddBindingParameters_ServiceOverload()
     {
         var behavior = new TenantPropagationBehavior<string>(new StubTenantIdentificationStrategy());
 
@@ -35,7 +35,7 @@ public class TenantPropagationBehaviorFixture
     }
 
     [Fact]
-    public void ApplyClientBehavior_NullServiceHost()
+    public void ApplyClientBehavior_NullClientRuntime()
     {
         var behavior = new TenantPropagationBehavior<string>(new StubTenantIdentificationStrategy());
         var ex = Assert.Throws<ArgumentNullException>(() => behavior.ApplyClientBehavior(null!, null!));
@@ -43,7 +43,7 @@ public class TenantPropagationBehaviorFixture
     }
 
     [Fact]
-    public void ApplyDispatchBehavior_Client_NoOp()
+    public void ApplyDispatchBehavior_EndpointOverload()
     {
         var behavior = new TenantPropagationBehavior<string>(new StubTenantIdentificationStrategy());
 
@@ -52,7 +52,7 @@ public class TenantPropagationBehaviorFixture
     }
 
     [Fact]
-    public void ApplyDispatchBehavior_Service_NullServiceHost()
+    public void ApplyDispatchBehavior_NullServiceHostBase()
     {
         var behavior = new TenantPropagationBehavior<string>(new StubTenantIdentificationStrategy());
         var ex = Assert.Throws<ArgumentNullException>(() => behavior.ApplyDispatchBehavior(null!, (ServiceHostBase)null!));
@@ -60,7 +60,7 @@ public class TenantPropagationBehaviorFixture
     }
 
     [Fact]
-    public void Validate1_NoOp()
+    public void Validate_EndpointOverload()
     {
         var behavior = new TenantPropagationBehavior<string>(new StubTenantIdentificationStrategy());
 
@@ -69,7 +69,7 @@ public class TenantPropagationBehaviorFixture
     }
 
     [Fact]
-    public void Validate2_NoOp()
+    public void Validate_ServiceOverload()
     {
         var behavior = new TenantPropagationBehavior<string>(new StubTenantIdentificationStrategy());
 

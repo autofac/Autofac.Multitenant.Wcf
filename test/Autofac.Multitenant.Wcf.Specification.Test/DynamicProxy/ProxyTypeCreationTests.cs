@@ -6,10 +6,10 @@ using Autofac.Multitenant.Wcf.DynamicProxy;
 
 namespace Autofac.Multitenant.Wcf.Specification.Test.DynamicProxy;
 
-public class ServiceHostProxyBuilderFixture
+public class ProxyTypeCreationTests
 {
     [Fact]
-    public void CreateWcfProxyType_BuildsProxyType()
+    public void CreateWcfProxyTypeBuildsProxyType()
     {
         var builder = new ServiceHostProxyBuilder();
         var type = builder.CreateWcfProxyType(typeof(ValidType));
@@ -17,7 +17,7 @@ public class ServiceHostProxyBuilderFixture
     }
 
     [Fact]
-    public void CreateWcfProxyType_CopiesMetadataBuddyClassAttributes()
+    public void CreateWcfProxyTypeCopiesMetadataBuddyClassAttributes()
     {
         var builder = new ServiceHostProxyBuilder();
         var type = builder.CreateWcfProxyType(typeof(IServiceContractWithMetadata));
@@ -26,7 +26,7 @@ public class ServiceHostProxyBuilderFixture
     }
 
     [Fact]
-    public void CreateWcfProxyType_DoesNotCopyServiceContractAttribute()
+    public void CreateWcfProxyTypeDoesNotCopyServiceContractAttribute()
     {
         // WCF refuses to host a class marked with ServiceContractAttribute
         // that also implements an interface marked with it.
@@ -36,7 +36,7 @@ public class ServiceHostProxyBuilderFixture
     }
 
     [Fact]
-    public void CreateWcfProxyType_ReplicatesOtherNonInheritableInterfaceAttributes()
+    public void CreateWcfProxyTypeReplicatesOtherNonInheritableInterfaceAttributes()
     {
         // Releases before 7.0 suppressed every non-inheritable interface attribute.
         // Castle 5 removed that extension point, and its replacement opts out by

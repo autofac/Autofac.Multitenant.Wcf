@@ -24,10 +24,10 @@ namespace Autofac.Multitenant.Wcf.Specification.Test;
 /// </para>
 /// </remarks>
 [Collection("WcfHosting")]
-public class ServiceDescriptionFixture
+public class ServiceDescriptionTests
 {
     [Fact]
-    public void HostedType_ImplementsContractWithoutDeclaringIt()
+    public void HostedTypeImplementsContractWithoutDeclaringIt()
     {
         // The entire reason this package generates a type rather than handing WCF
         // the interface: WCF rejects a class that both declares and inherits a
@@ -41,7 +41,7 @@ public class ServiceDescriptionFixture
     }
 
     [Fact]
-    public void MetadataBuddyClass_AttributesLandOnHostedType()
+    public void MetadataBuddyClassAttributesLandOnHostedType()
     {
         WithHost(typeof(INamedEchoService), host =>
         {
@@ -52,19 +52,19 @@ public class ServiceDescriptionFixture
     }
 
     [Fact]
-    public void MetadataBuddyClass_SetsServiceName()
+    public void MetadataBuddyClassSetsServiceName()
     {
         WithHost(typeof(INamedEchoService), host => Assert.Equal("NamedEchoService", host.Description.Name));
     }
 
     [WindowsFact]
-    public void MetadataBuddyClass_SetsConfigurationName()
+    public void MetadataBuddyClassSetsConfigurationName()
     {
         WithHost(typeof(INamedEchoService), host => Assert.Equal(typeof(INamedEchoService).FullName, host.Description.ConfigurationName));
     }
 
     [WindowsFact]
-    public void ContractWithoutMetadataBuddyClass_FallsBackToGeneratedTypeName()
+    public void ContractWithoutMetadataBuddyClassFallsBackToGeneratedTypeName()
     {
         // Documents the cost of not using a buddy class: configuration has to name
         // the generated type.

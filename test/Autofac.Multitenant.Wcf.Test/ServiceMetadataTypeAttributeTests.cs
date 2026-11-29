@@ -3,7 +3,7 @@
 
 namespace Autofac.Multitenant.Wcf.Test;
 
-public class ServiceMetadataTypeAttributeFixture
+public class ServiceMetadataTypeAttributeTests
 {
     [Fact]
     public void Ctor_NullType()

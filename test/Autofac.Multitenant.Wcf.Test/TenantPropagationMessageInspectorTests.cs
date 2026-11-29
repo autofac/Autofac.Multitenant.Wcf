@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Autofac.Multitenant.Wcf.Test;
 
-public class TenantPropagationMessageInspectorFixture
+public class TenantPropagationMessageInspectorTests
 {
     [Fact]
     public void Ctor_NullContainerProviderFunction()
@@ -16,7 +16,7 @@ public class TenantPropagationMessageInspectorFixture
     }
 
     [Fact]
-    public void AfterReceiveReply_NoOp()
+    public void AfterReceiveReply_NullMessage()
     {
         var inspector = new TenantPropagationMessageInspector<string>(new StubTenantIdentificationStrategy());
         Message msg = null!;
@@ -26,7 +26,7 @@ public class TenantPropagationMessageInspectorFixture
     }
 
     [Fact]
-    public void BeforeSendReply_NoOp()
+    public void BeforeSendReply_NullMessage()
     {
         var inspector = new TenantPropagationMessageInspector<string>(new StubTenantIdentificationStrategy());
         Message msg = null!;

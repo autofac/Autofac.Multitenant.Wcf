@@ -3,24 +3,24 @@
 
 namespace Autofac.Multitenant.Wcf.Test;
 
-public class MultitenantServiceImplementationDataProviderFixture
+public class MultitenantServiceImplementationDataProviderTests
 {
     [Fact]
-    public void GetServiceImplementationData_ConstructorStringDoesNotResolveToType()
+    public void GetServiceImplementationData_ConstructorStringNotTypeName()
     {
         var provider = new MultitenantServiceImplementationDataProvider();
         Assert.Throws<InvalidOperationException>(() => provider.GetServiceImplementationData("This is not a type name."));
     }
 
     [Fact]
-    public void GetServiceImplementationData_ConstructorStringDoesNotResolveToInterface()
+    public void GetServiceImplementationData_ConstructorStringNotInterface()
     {
         var provider = new MultitenantServiceImplementationDataProvider();
         Assert.Throws<InvalidOperationException>(() => provider.GetServiceImplementationData(typeof(object).AssemblyQualifiedName));
     }
 
     [Fact]
-    public void GetServiceImplementationData_ConstructorStringDoesNotResolveToServiceContract()
+    public void GetServiceImplementationData_ConstructorStringNotServiceContract()
     {
         var provider = new MultitenantServiceImplementationDataProvider();
         Assert.Throws<InvalidOperationException>(() => provider.GetServiceImplementationData(typeof(INotAServiceContract).AssemblyQualifiedName));
