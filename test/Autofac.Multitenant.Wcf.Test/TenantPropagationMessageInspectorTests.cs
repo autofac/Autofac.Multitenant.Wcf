@@ -10,12 +10,6 @@ namespace Autofac.Multitenant.Wcf.Test;
 public class TenantPropagationMessageInspectorTests
 {
     [Fact]
-    public void Ctor_NullContainerProviderFunction()
-    {
-        Assert.Throws<ArgumentNullException>(() => new TenantPropagationMessageInspector<string>(null!));
-    }
-
-    [Fact]
     public void AfterReceiveReply_NullMessage()
     {
         var inspector = new TenantPropagationMessageInspector<string>(new StubTenantIdentificationStrategy());
@@ -33,5 +27,11 @@ public class TenantPropagationMessageInspectorTests
 
         var exception = Record.Exception(() => inspector.BeforeSendReply(ref msg, new object()));
         Assert.Null(exception);
+    }
+
+    [Fact]
+    public void Ctor_NullContainerProviderFunction()
+    {
+        Assert.Throws<ArgumentNullException>(() => new TenantPropagationMessageInspector<string>(null!));
     }
 }

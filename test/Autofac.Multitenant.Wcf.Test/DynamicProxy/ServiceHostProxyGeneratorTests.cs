@@ -9,10 +9,12 @@ namespace Autofac.Multitenant.Wcf.Test.DynamicProxy;
 public class ServiceHostProxyGeneratorTests
 {
     [Fact]
-    public void Ctor_Default()
+    public void CreateWcfProxy_InterfaceToProxyIsGeneric()
     {
         var generator = new ServiceHostProxyGenerator();
-        Assert.IsType<ServiceHostProxyBuilder>(generator.ProxyBuilder);
+        object target = new ServiceImplementation();
+        var interfaceToProxy = typeof(IServiceContractGeneric<>);
+        Assert.Throws<ArgumentException>(() => generator.CreateWcfProxy(interfaceToProxy, target));
     }
 
     [Fact]
@@ -30,15 +32,6 @@ public class ServiceHostProxyGeneratorTests
         var generator = new ServiceHostProxyGenerator();
         object target = new NotAServiceImplementation();
         var interfaceToProxy = typeof(INotAServiceContract);
-        Assert.Throws<ArgumentException>(() => generator.CreateWcfProxy(interfaceToProxy, target));
-    }
-
-    [Fact]
-    public void CreateWcfProxy_InterfaceToProxyIsGeneric()
-    {
-        var generator = new ServiceHostProxyGenerator();
-        object target = new ServiceImplementation();
-        var interfaceToProxy = typeof(IServiceContractGeneric<>);
         Assert.Throws<ArgumentException>(() => generator.CreateWcfProxy(interfaceToProxy, target));
     }
 
@@ -65,6 +58,13 @@ public class ServiceHostProxyGeneratorTests
         object target = new NotAServiceImplementation();
         var interfaceToProxy = typeof(IServiceContract);
         Assert.Throws<ArgumentException>(() => generator.CreateWcfProxy(interfaceToProxy, target));
+    }
+
+    [Fact]
+    public void Ctor_Default()
+    {
+        var generator = new ServiceHostProxyGenerator();
+        Assert.IsType<ServiceHostProxyBuilder>(generator.ProxyBuilder);
     }
 
     public interface INotAServiceContract

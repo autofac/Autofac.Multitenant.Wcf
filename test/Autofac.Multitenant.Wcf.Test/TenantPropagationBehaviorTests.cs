@@ -11,12 +11,6 @@ namespace Autofac.Multitenant.Wcf.Test;
 public class TenantPropagationBehaviorTests
 {
     [Fact]
-    public void Ctor_NullContainerProviderFunction()
-    {
-        Assert.Throws<ArgumentNullException>(() => new TenantPropagationBehavior<string>(null!));
-    }
-
-    [Fact]
     public void AddBindingParameters_EndpointOverload()
     {
         var behavior = new TenantPropagationBehavior<string>(new StubTenantIdentificationStrategy());
@@ -57,6 +51,12 @@ public class TenantPropagationBehaviorTests
         var behavior = new TenantPropagationBehavior<string>(new StubTenantIdentificationStrategy());
         var ex = Assert.Throws<ArgumentNullException>(() => behavior.ApplyDispatchBehavior(null!, (ServiceHostBase)null!));
         Assert.Equal("serviceHostBase", ex.ParamName);
+    }
+
+    [Fact]
+    public void Ctor_NullContainerProviderFunction()
+    {
+        Assert.Throws<ArgumentNullException>(() => new TenantPropagationBehavior<string>(null!));
     }
 
     [Fact]

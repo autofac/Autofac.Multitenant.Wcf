@@ -26,6 +26,14 @@ namespace Autofac.Multitenant.Wcf.Specification.Test;
 [Collection("WcfHosting")]
 public class ServiceDescriptionTests
 {
+    [WindowsFact]
+    public void ContractWithoutMetadataBuddyClassFallsBackToGeneratedTypeName()
+    {
+        // Documents the cost of not using a buddy class: configuration has to name
+        // the generated type.
+        WithHost(typeof(IMultitenantEchoService), host => Assert.Equal(host.Description.ServiceType!.FullName, host.Description.ConfigurationName));
+    }
+
     [Fact]
     public void HostedTypeImplementsContractWithoutDeclaringIt()
     {
@@ -51,24 +59,16 @@ public class ServiceDescriptionTests
         });
     }
 
-    [Fact]
-    public void MetadataBuddyClassSetsServiceName()
-    {
-        WithHost(typeof(INamedEchoService), host => Assert.Equal("NamedEchoService", host.Description.Name));
-    }
-
     [WindowsFact]
     public void MetadataBuddyClassSetsConfigurationName()
     {
         WithHost(typeof(INamedEchoService), host => Assert.Equal(typeof(INamedEchoService).FullName, host.Description.ConfigurationName));
     }
 
-    [WindowsFact]
-    public void ContractWithoutMetadataBuddyClassFallsBackToGeneratedTypeName()
+    [Fact]
+    public void MetadataBuddyClassSetsServiceName()
     {
-        // Documents the cost of not using a buddy class: configuration has to name
-        // the generated type.
-        WithHost(typeof(IMultitenantEchoService), host => Assert.Equal(host.Description.ServiceType!.FullName, host.Description.ConfigurationName));
+        WithHost(typeof(INamedEchoService), host => Assert.Equal("NamedEchoService", host.Description.Name));
     }
 
     private static void WithHost(Type contractType, Action<ServiceHost> assert)

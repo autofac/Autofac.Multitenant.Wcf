@@ -29,16 +29,6 @@ public class ServiceImplementationDataTests
     }
 
     [Fact]
-    public void GetServiceImplementationDataReturnsDataBasedOnProxy()
-    {
-        var provider = new MultitenantServiceImplementationDataProvider();
-        var data = provider.GetServiceImplementationData(typeof(IServiceContract).AssemblyQualifiedName);
-        Assert.Equal(typeof(IServiceContract).AssemblyQualifiedName, data.ConstructorString);
-        Assert.NotNull(data.ServiceTypeToHost);
-        Assert.Single(data.ServiceTypeToHost.FindInterfaces((f, o) => f == (Type)o, typeof(IServiceContract)));
-    }
-
-    [Fact]
     public void GetServiceImplementationDataResolverResolvesImplementationThroughProxy()
     {
         var builder = new ContainerBuilder();
@@ -52,5 +42,15 @@ public class ServiceImplementationDataTests
         Assert.NotNull(resolved);
         ((IServiceContract)resolved).MethodToProxy();
         Assert.True(implementation.ProxyMethodCalled);
+    }
+
+    [Fact]
+    public void GetServiceImplementationDataReturnsDataBasedOnProxy()
+    {
+        var provider = new MultitenantServiceImplementationDataProvider();
+        var data = provider.GetServiceImplementationData(typeof(IServiceContract).AssemblyQualifiedName);
+        Assert.Equal(typeof(IServiceContract).AssemblyQualifiedName, data.ConstructorString);
+        Assert.NotNull(data.ServiceTypeToHost);
+        Assert.Single(data.ServiceTypeToHost.FindInterfaces((f, o) => f == (Type)o, typeof(IServiceContract)));
     }
 }

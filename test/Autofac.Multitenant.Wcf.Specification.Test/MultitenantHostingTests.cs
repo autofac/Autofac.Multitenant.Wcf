@@ -37,6 +37,23 @@ public class MultitenantHostingTests
     }
 
     [WindowsFact]
+    public void SeparateSessionsGetSeparateServiceInstances()
+    {
+        var activity = new DependencyActivity();
+        using var container = CreateContainer(activity);
+        var baseAddress = WcfTestHarness.CreateBaseAddress();
+
+        WcfTestHarness.WithMultitenantContainer(container, () =>
+        {
+            var host = WcfTestHarness.CreateHost(typeof(IMultitenantEchoService), baseAddress, new OperationContextTenantIdentificationStrategy());
+            WcfTestHarness.WithOpenHost<IMultitenantEchoService>(host, baseAddress, address =>
+            {
+                Assert.NotEqual(GetInstanceId(address, "1"), GetInstanceId(address, "1"));
+            });
+        });
+    }
+
+    [WindowsFact]
     public void TenantHeaderRoutesEachTenantToItsOwnImplementation()
     {
         var activity = new DependencyActivity();
@@ -53,23 +70,6 @@ public class MultitenantHostingTests
 
                 // A null tenant ID is the documented way to mean "default tenant".
                 Assert.Equal("base", GetTenantName(address, null));
-            });
-        });
-    }
-
-    [WindowsFact]
-    public void UnconfiguredTenantFallsBackToApplicationImplementation()
-    {
-        var activity = new DependencyActivity();
-        using var container = CreateContainer(activity);
-        var baseAddress = WcfTestHarness.CreateBaseAddress();
-
-        WcfTestHarness.WithMultitenantContainer(container, () =>
-        {
-            var host = WcfTestHarness.CreateHost(typeof(IMultitenantEchoService), baseAddress, new OperationContextTenantIdentificationStrategy());
-            WcfTestHarness.WithOpenHost<IMultitenantEchoService>(host, baseAddress, address =>
-            {
-                Assert.Equal("base", GetTenantName(address, "no-such-tenant"));
             });
         });
     }
@@ -102,7 +102,7 @@ public class MultitenantHostingTests
     }
 
     [WindowsFact]
-    public void SeparateSessionsGetSeparateServiceInstances()
+    public void UnconfiguredTenantFallsBackToApplicationImplementation()
     {
         var activity = new DependencyActivity();
         using var container = CreateContainer(activity);
@@ -113,7 +113,7 @@ public class MultitenantHostingTests
             var host = WcfTestHarness.CreateHost(typeof(IMultitenantEchoService), baseAddress, new OperationContextTenantIdentificationStrategy());
             WcfTestHarness.WithOpenHost<IMultitenantEchoService>(host, baseAddress, address =>
             {
-                Assert.NotEqual(GetInstanceId(address, "1"), GetInstanceId(address, "1"));
+                Assert.Equal("base", GetTenantName(address, "no-such-tenant"));
             });
         });
     }
